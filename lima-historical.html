@@ -37,4 +37,4 @@ $('exportVenues').onclick=()=>{let a=document.createElement('a');a.href=URL.crea
 $('importVenues').onchange=async e=>{try{if(!W)throw Error('Load the historical image first.');let j=JSON.parse(await e.target.files[0].text());if(j.city!==C.city||j.year!==C.year||j.imageKey!==imageKey||!j.placements||!Object.entries(j.placements).every(([id,p])=>C.data.some(d=>d.id===id)&&[p.u,p.v].every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&typeof p.note==='string'&&p.note.trim()))throw Error('Placement data does not match this historical sheet.');placements=j.placements;persistPlacements();drawPlacements();$('status').textContent='Historical placements imported.'}catch(e){$('status').textContent=e.message}};
 updatePlacementControls();render();
 
-</script></body></html>
+</script><script src="atlas-language.js"></script></body></html>
